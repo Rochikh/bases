@@ -3,421 +3,373 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>L'IA avec esprit critique</title>
+    <title>Comprendre l'IA : Du Dé au Neurone - Rochane Kherbouche</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f9ff; }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .token-card { transition: all 0.3s ease; }
+        .token-card:hover { transform: scale(1.02); }
         
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
+        /* Styles pour la partie 2 */
+        .grid-bg { 
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
         }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-        }
-        
-        .header {
-            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
-            color: white;
-            padding: 40px;
-            text-align: center;
-        }
-        
-        h1 {
-            font-size: 2.5em;
-            margin-bottom: 10px;
-            font-weight: 700;
-        }
-        
-        .subtitle {
-            font-size: 1.2em;
-            opacity: 0.95;
-            font-weight: 300;
-        }
-        
-        .central-concept {
-            background: #f8f9fa;
-            padding: 40px;
-            text-align: center;
-            border-bottom: 3px solid #e9ecef;
-        }
-        
-        .loop {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 20px;
-            margin: 30px 0;
-            flex-wrap: wrap;
-        }
-        
-        .loop-item {
-            background: white;
-            padding: 20px 30px;
-            border-radius: 50px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            font-weight: 600;
-            color: #2c3e50;
-            position: relative;
-            transition: transform 0.3s;
-        }
-        
-        .loop-item:hover {
-            transform: translateY(-5px);
-        }
-        
-        .arrow {
-            color: #667eea;
-            font-size: 1.5em;
-            font-weight: bold;
-        }
-        
-        .key-message {
-            background: #667eea;
-            color: white;
-            padding: 15px 30px;
-            border-radius: 50px;
-            display: inline-block;
-            margin-top: 20px;
-            font-size: 1.1em;
-            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
-        }
-        
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 0;
-        }
-        
-        .section {
-            padding: 40px;
-            position: relative;
-        }
-        
-        .section h2 {
-            font-size: 1.5em;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5em;
-        }
-        
-        .danger {
-            background: #fff5f5;
-            border-left: 4px solid #e74c3c;
-        }
-        
-        .danger .icon {
-            background: #e74c3c;
-            color: white;
-        }
-        
-        .success {
-            background: #f0fdf4;
-            border-left: 4px solid #27ae60;
-        }
-        
-        .success .icon {
-            background: #27ae60;
-            color: white;
-        }
-        
-        .info {
-            background: #f0f9ff;
-            border-left: 4px solid #3498db;
-        }
-        
-        .info .icon {
-            background: #3498db;
-            color: white;
-        }
-        
-        .warning {
-            background: #fffbeb;
-            border-left: 4px solid #f39c12;
-        }
-        
-        .warning .icon {
-            background: #f39c12;
-            color: white;
-        }
-        
-        ul {
-            list-style: none;
-            padding: 0;
-        }
-        
-        li {
-            padding: 12px 0;
-            padding-left: 35px;
-            position: relative;
-            line-height: 1.6;
-        }
-        
-        li:before {
-            content: '';
-            position: absolute;
-            left: 10px;
-            top: 20px;
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: currentColor;
-            opacity: 0.5;
-        }
-        
-        .example {
-            background: white;
-            border-radius: 10px;
-            padding: 15px;
-            margin-top: 15px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        
-        .example-label {
-            font-weight: 600;
-            color: #667eea;
-            font-size: 0.9em;
-            margin-bottom: 8px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        
-        .example-text {
-            font-family: 'Courier New', monospace;
-            background: #f8f9fa;
-            padding: 10px;
-            border-radius: 5px;
-            border-left: 3px solid #667eea;
-        }
-        
-        .footer {
-            background: #2c3e50;
-            color: white;
-            padding: 30px;
-            text-align: center;
-        }
-        
-        .principle {
-            background: rgba(255,255,255,0.1);
-            padding: 20px;
-            border-radius: 10px;
-            font-size: 1.1em;
-            line-height: 1.6;
-            margin-bottom: 20px;
-        }
-        
-        .signature {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 15px;
-            margin-top: 20px;
-            padding-top: 20px;
-            border-top: 1px solid rgba(255,255,255,0.2);
-            font-size: 0.95em;
-        }
-        
-        .cc-license {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(255,255,255,0.1);
-            padding: 8px 15px;
-            border-radius: 20px;
-        }
-        
-        .cc-license svg {
-            height: 20px;
-            width: auto;
-            fill: white;
-        }
-        
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 1.8em;
-            }
-            
-            .loop {
-                flex-direction: column;
-            }
-            
-            .arrow {
-                transform: rotate(90deg);
-            }
-            
-            .signature {
-                flex-direction: column;
-                gap: 10px;
-            }
-        }
-        
-        .pulse {
-            animation: pulse 2s infinite;
-        }
-        
-        @keyframes pulse {
-            0% {
-                box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
-            }
-            50% {
-                box-shadow: 0 4px 25px rgba(102, 126, 234, 0.5);
-            }
-            100% {
-                box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
-            }
+        .synapse {
+            transition: stroke-width 0.2s, stroke 0.2s;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>🧠 Utiliser l'IA avec Esprit Critique</h1>
-            <div class="subtitle">Comment transformer ChatGPT en véritable outil de réflexion</div>
-        </div>
-        
-        <div class="central-concept">
-            <h2 style="color: #2c3e50; margin-bottom: 10px;">💡 Le concept clé à comprendre</h2>
-            <p style="font-size: 1.1em; color: #555; margin-bottom: 20px;">
-                L'IA ne "pense" pas, elle prédit le mot suivant le plus probable selon ta question
-            </p>
-            
-            <div class="loop">
-                <div class="loop-item">Ta Question</div>
-                <div class="arrow">→</div>
-                <div class="loop-item">Contexte créé</div>
-                <div class="arrow">→</div>
-                <div class="loop-item">Réponse prédite</div>
-                <div class="arrow">→</div>
-                <div class="loop-item">Ta Question</div>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        // --- PARTIE 1 : DONNÉES ---
+        const scenarios = {
+            start: {
+                text: "L'intelligence artificielle est",
+                options: [
+                    { word: "un outil", prob: 65, nextId: "outil", type: "logique" },
+                    { word: "une révolution", prob: 25, nextId: "revolution", type: "neutre" },
+                    { word: "dangereuse", prob: 10, nextId: "dangereuse", type: "creatif" }
+                ]
+            },
+            outil: {
+                options: [
+                    { word: "puissant", prob: 70, nextId: "fin_1", type: "logique" },
+                    { word: "complexe", prob: 20, nextId: "fin_2", type: "neutre" },
+                    { word: "incompris", prob: 10, nextId: "fin_3", type: "creatif" }
+                ]
+            },
+            revolution: {
+                options: [
+                    { word: "technologique", prob: 60, nextId: "fin_4", type: "logique" },
+                    { word: "culturelle", prob: 30, nextId: "fin_5", type: "neutre" },
+                    { word: "silencieuse", prob: 10, nextId: "fin_6", type: "creatif" }
+                ]
+            },
+            dangereuse: {
+                options: [
+                    { word: "pour l'emploi", prob: 50, nextId: "fin_7", type: "logique" },
+                    { word: "si mal utilisée", prob: 40, nextId: "fin_8", type: "neutre" },
+                    { word: "comme la magie", prob: 10, nextId: "fin_9", type: "creatif" }
+                ]
+            }
+        };
+
+        // --- COMPONENTS PARTAGÉS ---
+        const ExplainerTooltip = ({ title, children, icon = "fa-info-circle", color = "blue" }) => (
+            <div className={`bg-${color}-50 border-l-4 border-${color}-500 p-4 my-4 text-sm text-gray-700 rounded shadow-sm fade-in`}>
+                <strong className={`block text-${color}-700 mb-1`}><i className={`fas ${icon} mr-2`}></i>{title}</strong>
+                {children}
             </div>
+        );
+
+        // --- PARTIE 1 : LE DÉ (PROBABILITÉS) ---
+        const ProbabilityBar = ({ option, onSelect, isSelected, showResult }) => {
+            const width = `${option.prob}%`;
+            let colorClass = option.prob >= 40 ? "bg-green-500" : option.prob >= 15 ? "bg-yellow-500" : "bg-red-500";
             
-            <div class="key-message pulse">
-                ⚡ Tu es co-auteur·ice de chaque réponse de l'IA
-            </div>
-        </div>
-        
-        <div class="grid">
-            <div class="section danger">
-                <h2>
-                    <span class="icon">⚠️</span>
-                    Les pièges à éviter
-                </h2>
-                <ul>
-                    <li><strong>L'effet miroir :</strong> L'IA copie ton style et confirme tes idées</li>
-                    <li><strong>La complaisance :</strong> Elle cherche à te satisfaire plutôt qu'à être exacte</li>
-                    <li><strong>La bulle :</strong> Tu dialogues avec tes propres idées reformulées</li>
-                </ul>
-                
-                <div class="example">
-                    <div class="example-label">Piège typique</div>
-                    <div class="example-text">
-                        ❌ "J'ai raison de penser que X est vrai, non ?"<br>
-                        → L'IA va probablement confirmer
+            return (
+                <div 
+                    onClick={() => !showResult && onSelect(option)}
+                    className={`token-card relative p-3 mb-3 rounded-lg border-2 cursor-pointer group ${isSelected ? 'border-blue-600 bg-blue-50 ring-2 ring-blue-200' : 'border-gray-200 bg-white hover:border-blue-300'}`}
+                >
+                    <div className="flex justify-between items-center mb-1">
+                        <span className="font-bold text-lg text-gray-800"> {option.word}</span>
+                        <span className="text-sm font-mono text-gray-500">{option.prob}%</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2.5 mb-2">
+                        <div className={`h-2.5 rounded-full ${colorClass}`} style={{ width: width }}></div>
+                    </div>
+                    {isSelected && <div className="absolute -right-2 -top-2 bg-blue-600 text-white rounded-full p-1 shadow-lg"><i className="fas fa-check"></i></div>}
+                </div>
+            );
+        };
+
+        const Part1_Dice = ({ onFinish }) => {
+            const [history, setHistory] = useState([scenarios.start.text]);
+            const [currentStepId, setCurrentStepId] = useState("start");
+            const [selectedOption, setSelectedOption] = useState(null);
+            const [isRolling, setIsRolling] = useState(false);
+            const currentData = scenarios[currentStepId];
+            const isFinished = !currentData;
+
+            const handleRoll = () => {
+                if(isFinished) return;
+                setIsRolling(true);
+                setSelectedOption(null);
+                setTimeout(() => {
+                    const random = Math.random() * 100;
+                    let accumulated = 0;
+                    let choice = currentData.options[0];
+                    for (let opt of currentData.options) {
+                        accumulated += opt.prob;
+                        if (random <= accumulated) {
+                            choice = opt;
+                            break;
+                        }
+                    }
+                    setSelectedOption(choice);
+                    setIsRolling(false);
+                }, 800);
+            };
+
+            const confirmChoice = () => {
+                if (!selectedOption) return;
+                setHistory([...history, selectedOption.word]);
+                setCurrentStepId(selectedOption.nextId);
+                setSelectedOption(null);
+            };
+
+            return (
+                <div className="space-y-6">
+                    <div className="bg-slate-800 p-6 text-white text-center shadow-inner rounded-xl">
+                        <span className="text-gray-400 text-sm uppercase tracking-wide block mb-2">La phrase en construction :</span>
+                        <div className="text-2xl md:text-3xl font-serif leading-relaxed">
+                            {history.map((chunk, index) => <span key={index} className="inline-block fade-in mx-1">{chunk}</span>)}
+                            {!isFinished && <span className="inline-block w-3 h-8 bg-blue-500 animate-pulse align-middle ml-1"></span>}
+                        </div>
+                    </div>
+
+                    {!isFinished ? (
+                        <div className="grid md:grid-cols-2 gap-8 fade-in">
+                            <div>
+                                <p className="text-sm text-gray-500 mb-3">Le "Menu" des possibilités :</p>
+                                <div className="space-y-2">
+                                    {currentData.options.map((opt, idx) => (
+                                        <ProbabilityBar key={idx} option={opt} isSelected={selectedOption === opt} onSelect={() => {}} showResult={!!selectedOption} />
+                                    ))}
+                                </div>
+                            </div>
+                            <div className="flex flex-col items-center justify-center bg-gray-50 rounded-xl p-6 border border-gray-100">
+                                {!selectedOption ? (
+                                    <>
+                                        <i className={`fas fa-dice text-6xl mb-4 ${isRolling ? 'animate-spin text-blue-400' : 'text-slate-300'}`}></i>
+                                        <button onClick={handleRoll} disabled={isRolling} className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg shadow-lg flex items-center justify-center gap-2">
+                                            {isRolling ? "Calcul..." : "Lancer le dé (Générer)"}
+                                        </button>
+                                    </>
+                                ) : (
+                                    <div className="text-center fade-in">
+                                        <div className="text-3xl font-bold text-blue-700 mb-4">"{selectedOption.word}"</div>
+                                        <button onClick={confirmChoice} className="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-6 rounded-lg shadow flex items-center gap-2 mx-auto">
+                                            Continuer <i className="fas fa-arrow-right"></i>
+                                        </button>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    ) : (
+                        <div className="text-center py-6 fade-in">
+                            <h2 className="text-2xl font-bold text-gray-800 mb-2">Phrase terminée !</h2>
+                            <p className="text-gray-600 mb-4">Tu as vu le résultat (le hasard), maintenant... veux-tu voir comment la machine a calculé ces pourcentages ?</p>
+                            <button onClick={onFinish} className="bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-8 rounded-full shadow-lg animate-bounce">
+                                <i className="fas fa-cogs mr-2"></i> Voir sous le capot (La réalité scientifique)
+                            </button>
+                        </div>
+                    )}
+                </div>
+            );
+        };
+
+        // --- PARTIE 2 : LE VECTEUR (GPS) ---
+        const VectorMap = () => {
+            return (
+                <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm mt-4">
+                    <h3 className="text-lg font-bold text-purple-800 mb-2">Concept 1 : Les Vecteurs (Le GPS des mots)</h3>
+                    <p className="text-sm text-gray-600 mb-4">L'IA ne lit pas. Elle transforme les mots en coordonnées mathématiques. Les mots de sens proche sont géographiquement proches.</p>
+                    
+                    <div className="relative h-64 w-full bg-slate-50 rounded-lg border border-slate-200 overflow-hidden grid-bg">
+                        {/* Axes */}
+                        <div className="absolute bottom-4 left-4 w-full h-0.5 bg-slate-300"></div>
+                        <div className="absolute bottom-4 left-4 w-0.5 h-full bg-slate-300"></div>
+
+                        {/* Cluster Animaux */}
+                        <div className="absolute top-1/4 left-1/4 text-center group cursor-pointer hover:scale-110 transition-transform">
+                            <div className="w-3 h-3 bg-red-500 rounded-full mx-auto shadow-md"></div>
+                            <span className="text-xs font-bold text-red-600">Chat</span>
+                        </div>
+                        <div className="absolute top-[28%] left-[22%] text-center group cursor-pointer hover:scale-110 transition-transform">
+                            <div className="w-3 h-3 bg-red-400 rounded-full mx-auto shadow-md"></div>
+                            <span className="text-xs text-red-500">Chien</span>
+                        </div>
+                        
+                        {/* Cluster Royal */}
+                        <div className="absolute top-1/3 right-1/4 text-center group cursor-pointer hover:scale-110 transition-transform">
+                            <div className="w-3 h-3 bg-blue-500 rounded-full mx-auto shadow-md"></div>
+                            <span className="text-xs font-bold text-blue-600">Roi</span>
+                        </div>
+                        <div className="absolute top-[36%] right-[22%] text-center group cursor-pointer hover:scale-110 transition-transform">
+                            <div className="w-3 h-3 bg-blue-400 rounded-full mx-auto shadow-md"></div>
+                            <span className="text-xs text-blue-500">Reine</span>
+                        </div>
+
+                         {/* Cluster Nourriture (Loin) */}
+                         <div className="absolute bottom-8 right-1/3 text-center group cursor-pointer hover:scale-110 transition-transform">
+                            <div className="w-3 h-3 bg-green-500 rounded-full mx-auto shadow-md"></div>
+                            <span className="text-xs font-bold text-green-600">Pomme</span>
+                        </div>
+
+                        {/* Vecteur relationnel */}
+                        <svg className="absolute inset-0 w-full h-full pointer-events-none">
+                            <line x1="25%" y1="25%" x2="75%" y2="33.3%" stroke="#cbd5e1" strokeWidth="2" strokeDasharray="4" />
+                            <text x="50%" y="28%" fill="#94a3b8" fontSize="10" textAnchor="middle">Distance Sémantique</text>
+                        </svg>
                     </div>
                 </div>
-            </div>
+            );
+        };
+
+        // --- PARTIE 2 : LES POIDS (MIXING TABLE) ---
+        const NeuralMixer = () => {
+            // Poids simulant l'influence d'un "Neurone de Contexte" (ex: Neurone "Gourmandise")
+            // -100 (Régime) à +100 (Gourmand)
+            const [weight, setWeight] = useState(0); 
             
-            <div class="section success">
-                <h2>
-                    <span class="icon">✨</span>
-                    Techniques pour mieux réfléchir
-                </h2>
-                <ul>
-                    <li><strong>Demander plusieurs angles :</strong> "Donne-moi 3 façons différentes de voir ce problème"</li>
-                    <li><strong>Chercher les failles :</strong> "Où mon raisonnement pourrait être trop simple ?"</li>
-                    <li><strong>Inverser les rôles :</strong> "Quelles questions devrais-je me poser sur ce sujet ?"</li>
-                </ul>
-                
-                <div class="example">
-                    <div class="example-label">Bonne pratique</div>
-                    <div class="example-text">
-                        ✅ "Argumente CONTRE cette idée : [ton idée]"<br>
-                        → Force l'IA à te challenger
+            // Calcul des probabilités basées sur le poids
+            const baseProbPomme = 50;
+            const probPomme = Math.min(99, Math.max(1, baseProbPomme - (weight / 2))); // Si Gourmand monte, Pomme descend
+            const probBurger = 100 - probPomme;
+
+            return (
+                <div className="bg-slate-900 p-6 rounded-xl border border-slate-700 shadow-xl mt-6 text-white">
+                    <h3 className="text-lg font-bold text-green-400 mb-2">Concept 2 : Les Poids (La Table de Mixage)</h3>
+                    <p className="text-sm text-gray-300 mb-6">
+                        C'est ici que la magie opère. Un réseau de neurones n'est qu'une série de "boutons de volume" (les poids) que l'IA ajuste lors de son apprentissage.
+                        <br/>
+                        <span className="italic text-gray-400">Essaie de jouer le rôle du cerveau : règle le poids du neurone "Gourmandise".</span>
+                    </p>
+
+                    <div className="flex flex-col md:flex-row items-center justify-between gap-8">
+                        
+                        {/* Entrée */}
+                        <div className="text-center w-full md:w-1/4">
+                            <div className="text-gray-400 text-xs uppercase mb-1">Entrée (Input)</div>
+                            <div className="bg-white text-black p-3 rounded font-serif shadow-lg">
+                                "Je veux manger..."
+                            </div>
+                        </div>
+
+                        {/* La Synapse (Le slider) */}
+                        <div className="flex-1 w-full relative px-4">
+                            <div className="absolute top-1/2 left-0 w-full h-1 bg-gray-600 -z-0"></div>
+                            
+                            <div className="relative z-10 bg-slate-800 p-4 rounded-lg border border-slate-600">
+                                <label className="block text-center text-xs font-bold text-green-400 mb-2 uppercase tracking-widest">
+                                    Poids Synaptique (Weight)
+                                </label>
+                                <input 
+                                    type="range" 
+                                    min="-80" 
+                                    max="80" 
+                                    value={weight} 
+                                    onChange={(e) => setWeight(parseInt(e.target.value))}
+                                    className="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-green-500"
+                                />
+                                <div className="flex justify-between text-xs text-gray-400 mt-2">
+                                    <span>Mode "Régime" (Négatif)</span>
+                                    <span>Mode "Gourmand" (Positif)</span>
+                                </div>
+                                <div className="text-center mt-2 font-mono text-green-300">
+                                    Valeur du poids : {weight > 0 ? '+' : ''}{weight}
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Sortie */}
+                        <div className="w-full md:w-1/3 space-y-3">
+                            <div className="text-gray-400 text-center text-xs uppercase mb-1">Prédiction (Output)</div>
+                            
+                            {/* Option 1 */}
+                            <div className="flex items-center justify-between bg-white/10 p-2 rounded">
+                                <span>Une pomme 🍏</span>
+                                <span className="font-mono text-sm">{Math.round(probPomme)}%</span>
+                            </div>
+                            <div className="w-full bg-gray-700 h-1 rounded-full overflow-hidden">
+                                <div className="h-full bg-green-500 transition-all duration-100" style={{width: `${probPomme}%`}}></div>
+                            </div>
+
+                            {/* Option 2 */}
+                            <div className="flex items-center justify-between bg-white/10 p-2 rounded">
+                                <span>Un burger 🍔</span>
+                                <span className="font-mono text-sm">{Math.round(probBurger)}%</span>
+                            </div>
+                            <div className="w-full bg-gray-700 h-1 rounded-full overflow-hidden">
+                                <div className="h-full bg-red-500 transition-all duration-100" style={{width: `${probBurger}%`}}></div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
-            
-            <div class="section info">
-                <h2>
-                    <span class="icon">🎯</span>
-                    Comment formuler tes demandes
-                </h2>
-                <ul>
-                    <li><strong>Sois précis·e :</strong> Chaque mot oriente la réponse</li>
-                    <li><strong>Impose des contraintes :</strong> "Explique comme à un·e enfant" ou "En 3 points maximum"</li>
-                    <li><strong>Varie les approches :</strong> Reformule différemment pour explorer</li>
-                </ul>
-                
-                <div class="example">
-                    <div class="example-label">Transformation utile</div>
-                    <div class="example-text">
-                        Au lieu de : "C'est quoi le marketing ?"<br>
-                        Essaie : "Compare 3 définitions contradictoires du marketing"
-                    </div>
+            );
+        };
+
+        const App = () => {
+            const [showScience, setShowScience] = useState(false);
+
+            return (
+                <div className="min-h-screen flex flex-col items-center py-10 px-4 pb-20">
+                    <header className="max-w-3xl w-full text-center mb-8">
+                        <h1 className="text-3xl md:text-4xl font-extrabold text-slate-800 mb-2">
+                            <i className="fas fa-robot text-blue-600 mr-3"></i>
+                            Comment l'IA choisit ses mots ?
+                        </h1>
+                        <p className="text-slate-600 text-lg">
+                            De la magie ? Non, des statistiques.
+                        </p>
+                    </header>
+
+                    <main className="max-w-3xl w-full space-y-12">
+                        {/* PARTIE 1 : L'EXPÉRIENCE UTILISATEUR */}
+                        <section className="bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200 p-6 md:p-8">
+                            <h2 className="text-xl font-bold text-gray-800 mb-6 border-b pb-2">
+                                1. L'Expérience : Le tirage au sort
+                            </h2>
+                            <Part1_Dice onFinish={() => setShowScience(true)} />
+                        </section>
+
+                        {/* PARTIE 2 : LA RÉALITÉ SCIENTIFIQUE */}
+                        {showScience && (
+                            <section className="bg-slate-100 rounded-2xl shadow-inner border border-slate-300 p-6 md:p-8 fade-in">
+                                <h2 className="text-xl font-bold text-purple-800 mb-6 flex items-center">
+                                    <i className="fas fa-microchip mr-3"></i>
+                                    2. Sous le capot : La mécanique
+                                </h2>
+                                
+                                <ExplainerTooltip title="Ce qu'il faut comprendre" color="purple" icon="fa-brain">
+                                    Avant d'arriver au lancer de dés que tu as vu au-dessus, l'IA fait des calculs mathématiques complexes.
+                                    Elle utilise deux outils principaux : les <strong>Vecteurs</strong> (pour comprendre le sens) et les <strong>Poids</strong> (pour prendre des décisions).
+                                </ExplainerTooltip>
+
+                                <VectorMap />
+                                <NeuralMixer />
+
+                                <div className="mt-8 text-center text-gray-600 italic text-sm">
+                                    "Apprendre" pour une IA, c'est simplement ajuster automatiquement ces curseurs (poids) sur des milliards de phrases jusqu'à ce que le résultat soit cohérent.
+                                </div>
+                            </section>
+                        )}
+                    </main>
+
+                    <footer className="mt-12 text-center text-slate-500 text-sm">
+                        <p className="font-semibold text-slate-400">
+                            Créé par <span className="text-slate-600">Rochane Kherbouche</span> • Licence <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" className="underline hover:text-blue-500">CC BY-SA 4.0</a>
+                        </p>
+                    </footer>
                 </div>
-            </div>
-            
-            <div class="section warning">
-                <h2>
-                    <span class="icon">🔄</span>
-                    Créer de la friction cognitive
-                </h2>
-                <ul>
-                    <li><strong>Force la contradiction :</strong> Demande toujours un contre-argument</li>
-                    <li><strong>Multiplie les perspectives :</strong> "Comment un·e économiste, un·e philosophe et un·e ingénieur·e verraient ce problème ?"</li>
-                    <li><strong>Teste la robustesse :</strong> "Quelle est la plus grosse faiblesse de cette approche ?"</li>
-                </ul>
-                
-                <div class="example">
-                    <div class="example-label">Question puissante</div>
-                    <div class="example-text">
-                        💪 "Si tu devais me convaincre du contraire, quels seraient tes 3 meilleurs arguments ?"
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <div class="footer">
-            <div class="principle">
-                <strong>🎓 Principe fondamental :</strong><br>
-                La qualité de la réponse ne dépend pas de l'intelligence de l'IA,<br>
-                mais de ta capacité à structurer des questions qui génèrent de la réflexion critique.
-            </div>
-            
-            <div class="signature">
-                <span><strong>Rochane Kherbouche</strong></span>
-                <div class="cc-license">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-                        <circle cx="32" cy="32" r="30" fill="none" stroke="white" stroke-width="4"/>
-                        <path d="M32 15c-9.4 0-17 7.6-17 17s7.6 17 17 17c4.5 0 8.6-1.7 11.7-4.6l-4.2-3.7c-2.1 1.8-4.7 2.8-7.5 2.8-6.4 0-11.5-5.2-11.5-11.5S25.6 20.5 32 20.5c2.8 0 5.4 1 7.5 2.8l4.2-3.7C40.6 16.7 36.5 15 32 15z"/>
-                        <path d="M41 27c-2.2 0-4 1.8-4 4s1.8 4 4 4 4-1.8 4-4-1.8-4-4-4zm0 5.5c-0.8 0-1.5-0.7-1.5-1.5s0.7-1.5 1.5-1.5 1.5 0.7 1.5 1.5-0.7 1.5-1.5 1.5z"/>
-                    </svg>
-                    <span>CC BY-SA</span>
-                </div>
-            </div>
-        </div>
-    </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
 </body>
 </html>
